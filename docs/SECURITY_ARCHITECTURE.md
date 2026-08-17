@@ -1,5 +1,23 @@
 # Security Architecture
 
+```mermaid
+flowchart TD
+    A["Synthetic identity and audit sources"] --> B["IdentityProviderAdapter"]
+    B --> C["MockEntraAdapter — implemented MVP"]
+    C --> D["Evidence collection"]
+    D --> E["Incident context"]
+    E --> F["Compromise Horizon"]
+    F --> G["Trusted Baseline Reconstruction"]
+    G --> H["Residual Authority Engine"]
+    H --> I["Authority Graph"]
+    I --> J["Closure Verification Engine"]
+    J --> K["Evidence Lineage + Coverage + Blind Spots"]
+    K --> L["Closure Assessment"]
+    P["Microsoft Entra / AWS IAM / Okta / SaaS — planned, not implemented"] -. future .-> B
+```
+
+The solid path is the implemented local MVP. The dashed path identifies future integrations only; it does not represent an active production connector.
+
 - **Zero trust:** every protected API operation requires a bearer identity and role; remediation claims are treated as untrusted input.
 - **Least privilege:** connector contract is read-only by default. V1 actions affect synthetic Mock Entra state only.
 - **RBAC:** Analyst, Incident Commander, Auditor, and Administrator are enforced server-side. The UI role is not trusted.

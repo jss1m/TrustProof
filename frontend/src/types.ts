@@ -30,5 +30,11 @@ export type Coverage = {
 export type TimelineEvent = { type: string; time: string; label: string; classification?: string; event_id?: string }
 export type GraphData = { nodes: Array<{ id: string; label: string; kind: string }>; edges: Array<{ source: string; target: string }> }
 export type Dashboard = { open_incidents: number; status_counts: Record<string, number>; residual_authority_count: number; evidence_gaps: number; latest_incident: Incident | null }
+export type AuthorityState = {
+  authority_id: string; origin_identity: string; actor: string; authority_type: string; target_resource: string;
+  authority_path: string[]; created_or_modified_at: string; source_event_id: string; active: boolean; approved: boolean;
+  collected_at: string; reported_remediation_status: string;
+}
+export type LabState = { incident: Incident; authorities: AuthorityState[] }
 export type CommercialMetrics = { status: string; real_interviews: number; excluded_demo_or_synthetic: number; pain_score_median: number | null; manual_process_percent: number | null; multi_console_percent: number | null; residual_access_experience_percent: number | null; pilot_commitments: number; wtp_or_budget_evidence: number; thresholds: Record<string, boolean> }
 export type ReportData = { title: string; incident: Incident; assessment: Assessment; resolved_findings: Finding[]; coverage: Coverage[]; final_statement: string }

@@ -11,7 +11,7 @@ cd backend
 ..\.venv\Scripts\python.exe -m pytest -p no:cov --tb=short
 ```
 
-Latest pre-publication run after dependency security upgrades: `33 passed in 2.36s`.
+Latest competition-preparation run: `34 passed in 5.57s`.
 
 Earlier failures and fixes:
 
@@ -55,15 +55,19 @@ Uvicorn was started on `127.0.0.1:8000`. Actual responses: health 200/healthy; d
 - `pnpm peers check`: no peer dependency issues.
 - `pnpm typecheck`: exit 0.
 - `pnpm lint`: exit 0.
-- `pnpm build`: exit 0; 1,796 modules; CSS 19.27 kB; JS 220.77 kB (68.97 kB gzip); 4.20s.
+- Vite production build: exit 0; 1,796 modules; CSS 25.90 kB (5.93 kB gzip); JS 233.50 kB (71.60 kB gzip); 15.45s.
 - `pnpm audit --prod`: no known vulnerabilities found.
 
-Browser interaction verified dashboard, incident detail, golden failed state, OAuth evidence lineage, graph, coverage map, commercial guardrail, final remediation/re-verification, and closure report. A fresh final tab had no console errors/warnings. Constrained viewport had no horizontal document overflow.
+Browser interaction verified dashboard, incident detail, golden failed state, OAuth evidence lineage, graph, coverage map, commercial guardrail, final remediation/re-verification, and closure report. The final reviewed session had no console errors/warnings. At a 672 CSS-pixel viewport, `scrollWidth` equalled `innerWidth`, so no horizontal document overflow was present. Nine actual product screenshots are retained under `competition/HADATHA_2026/assets/`.
 
 ## Security/dependency checks
 
 - `pip check`: no broken requirements after upgrading FastAPI, Starlette, python-multipart, and pytest to the pinned versions in `requirements.txt`.
-- `pip-audit 2.10.1 --local`: no known vulnerabilities found in the installed pre-publication environment.
+- `pip-audit 2.10.1 --path .venv/Lib/site-packages`: no known vulnerabilities found in the final installed environment.
 - Claim scan: no unsafe absolute claim phrases.
 - Private key/AWS access-key shape scan: none.
 - TODO/FIXME/HACK scan: none.
+
+## Competition closure-oracle sensitivity
+
+The added sensitivity test intentionally applies the verified-closure expectation to the partial-remediation state. That incorrect expectation raises an assertion failure, proving the test oracle rejects a false positive. The same expectation passes only after final OAuth removal and a new authoritative assessment.

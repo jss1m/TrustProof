@@ -43,7 +43,7 @@ Statuses reflect actual execution on 2026-08-17.
 | TP-037 | Large dataset | 596 identities/1001 events | no crash | 0.1949s assessment | PASS | performance lab/test |
 | TP-038 | Frontend typecheck | TypeScript | zero errors | zero errors | PASS | `pnpm typecheck` |
 | TP-039 | Frontend lint | ESLint | zero errors | zero errors | FIXED & RETESTED | React effect rule fixed |
-| TP-040 | Frontend build | Vite production | build | 1796 modules, 220.77 kB JS | PASS | `pnpm build` final run |
+| TP-040 | Frontend build | Vite production | build | 1,796 modules, 233.50 kB JS | PASS | final Vite build |
 | TP-041 | Frontend/backend | browser loads API data | real DB state shown | matched failed and verified states | PASS | in-app Browser run |
 | TP-042 | Responsive layout | constrained breakpoint | no horizontal overflow | scrollWidth=innerWidth | PASS | browser viewport test |
 | TP-043 | Browser console | fresh final tab | no errors/warnings | none | PASS | browser log inspection |
@@ -51,4 +51,8 @@ Statuses reflect actual execution on 2026-08-17.
 | TP-045 | Secret shapes | private/AWS key scan | none | none | PASS | `rg` secret scan |
 | TP-046 | Docker Compose | build and run | services start | Docker unavailable | UNVERIFIED | Docker command not installed |
 | TP-047 | Real Microsoft Graph | read-only adapter | tenant query | skeleton only | NOT IMPLEMENTED | known limitation |
-| TP-048 | Python CVE scan | pip-audit | no known vulnerabilities | none found after dependency upgrades | PASS | `pip-audit 2.10.1 --local` |
+| TP-048 | Python CVE scan | pip-audit installed environment | no known vulnerabilities | none found after dependency upgrades | PASS | final `pip-audit --path .venv/Lib/site-packages` run |
+| TP-049 | Closure-oracle sensitivity | force an incorrect verified expectation on active OAuth state | assertion must fail | incorrect expectation rejected; final remediated state accepted | PASS | `test_closure_oracle_rejects_false_closure_then_accepts_verified_state` |
+| TP-050 | Guided Hadatha demo | execute six stages through running UI | failed then verified; history retained | matched API-backed state and persisted history | PASS | in-app Browser run + screenshots 04/09 |
+| TP-051 | Major-screen review | navigate all seven product screens | meaningful state, no console errors | all screens populated; zero warnings/errors | PASS | in-app Browser review |
+| TP-052 | Narrow competition layout | 672 CSS-pixel viewport | no horizontal document overflow | `scrollWidth = innerWidth = 672` | PASS | in-app Browser viewport inspection |

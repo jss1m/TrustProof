@@ -4,7 +4,25 @@
 
 TrustProof is a defensive cybersecurity research prototype. It demonstrates a narrow, incident-scoped method for verifying whether incident-attributable residual identity authority remains after remediation, while making the evidence boundary and blind spots explicit.
 
+> **Verify whether incident-attributable residual identity authority remains after remediation.**
+
 It is not production ready and does not claim complete attacker removal, complete visibility, commercial validation, or a live enterprise identity integration.
+
+## Why TrustProof?
+
+```text
+Identity Compromise
+        ↓
+Containment
+        ↓
+Remediation reports “Success”
+        ↓
+But did attacker-created authority survive?
+        ↓
+TrustProof independent verification
+```
+
+Detection identifies compromise. Response contains and remediates it. TrustProof independently evaluates whether the evidence supports closing the identity incident within the observed scope.
 
 ## What TrustProof Is
 
@@ -88,6 +106,37 @@ The current MVP uses a local Mock Entra identity provider for reproducible defen
 8. Re-run authoritative verification
 9. Closure = Verified Closed Within Observed Scope
 ```
+
+## Hadatha 2026 Submission
+
+Prepared for submission to the Hadatha Cybersecurity Industry Excellence Initiative 2026. This statement does not imply selection, endorsement, certification, or award status.
+
+- [Hadatha 2026 submission material](competition/HADATHA_2026/)
+- Guided competition route after local startup: `http://localhost:5173/demo`
+
+## Prototype Demonstration
+
+The screenshots below were captured from the running local prototype against the clearly labelled synthetic TrustProof Lab Bank scenario. They are not design mockups and do not contain production tenant data.
+
+### Remediation reports success, but closure fails
+
+![TrustProof detects a residual OAuth grant after remediation reports success](competition/HADATHA_2026/assets/04-closure-failed.png)
+
+### The exact residual authority path
+
+![Residual OAuth authority path and authoritative re-check](competition/HADATHA_2026/assets/05-residual-authority.png)
+
+### Evidence lineage behind the decision
+
+![Historical audit and authoritative current-state evidence](competition/HADATHA_2026/assets/06-evidence-lineage.png)
+
+### Coverage and limits are explicit
+
+![Dimension-based coverage and stated V1 limits](competition/HADATHA_2026/assets/08-coverage-map.png)
+
+### Re-verification proves qualified closure
+
+![Verified closed within observed scope after the OAuth grant is removed](competition/HADATHA_2026/assets/09-verified-closure.png)
 
 ## Architecture
 
@@ -227,4 +276,3 @@ See [Contributing](CONTRIBUTING.md). Contributions must remain defensive and use
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
-

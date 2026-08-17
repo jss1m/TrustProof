@@ -1,3 +1,4 @@
+import pytest
 from sqlalchemy import func, select
 from app.models import AuthorityObject, ClosureAssessment, Evidence, IdentityChange, ResidualAuthority
 from app.services.lab import LAB_INCIDENT_ID, final_remediation, partial_remediation, seed_clean, simulate_compromise
@@ -65,3 +66,15 @@ def test_repeated_verification_stable_without_duplicate_findings(db):
         assert db.scalar(select(func.count()).select_from(ResidualAuthority).where(ResidualAuthority.assessment_id == assessment.assessment_id)) == 1
         assert db.scalar(select(func.count()).select_from(Evidence).join(ResidualAuthority).where(ResidualAuthority.assessment_id == assessment.assessment_id)) == 2
 
+
+def test_closure_oracle_rejects_false_closure_then_accepts_verified_state(db):
+    """Sensitivity check: the critical oracle must fail on the deliberately incorrect state."""
+    seed_clean(db); simulate_compromise(db); partial_remediation(db)
+    failed = run_assessment(db, LAB_INCIDENT_ID)
+    with pytest.raises(AssertionError, match="false closure"):
+        assert failed.status == "VERIFIED_CLOSED_WITHIN_OBSERVED_SCOPE", "false closure"
+
+    final_remediation(db)
+    closed = run_assessment(db, LAB_INCIDENT_ID)
+    assert closed.status == "VERIFIED_CLOSED_WITHIN_OBSERVED_SCOPE"
+    assert closed.residual_authority_count == 0

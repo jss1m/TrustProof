@@ -1,0 +1,10 @@
+[project]
+name = "trustproof-backend"
+version = "0.1.0"
+description = "Independent, incident-scoped identity closure assurance MVP"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers -p no:cacheprovider"
+pythonpath = ["."]

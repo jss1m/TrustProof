@@ -1,0 +1,56 @@
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and runtime output
+*.log
+logs/
+
+# Node and frontend build output
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Test and coverage output
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+coverage.xml
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets and private certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
